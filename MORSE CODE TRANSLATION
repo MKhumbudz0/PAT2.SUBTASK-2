@@ -1,0 +1,67 @@
+#include <iostream>
+#include <string>
+#include <cctype> // for toupper()
+using namespace std;
+
+// Function to convert a single character to its Morse code string
+string charToMorse(char c) {
+    // Define Morse code for letters A-Z. Using ASCII characters 45 for '-' and 46 for '.'.
+    switch (toupper(c)) {
+        case 'A': return ".-";
+        case 'B': return "-...";
+        case 'C': return "-.-.";
+        case 'D': return "-..";
+        case 'E': return ".";
+        case 'F': return "..-.";
+        case 'G': return "--.";
+        case 'H': return "....";
+        case 'I': return "..";
+        case 'J': return ".---";
+        case 'K': return "-.-";
+        case 'L': return ".-..";
+        case 'M': return "--";
+        case 'N': return "-.";
+        case 'O': return "---";
+        case 'P': return ".--.";
+        case 'Q': return "--.-";
+        case 'R': return ".-.";
+        case 'S': return "...";
+        case 'T': return "-";
+        case 'U': return "..-";
+        case 'V': return "...-";
+        case 'W': return ".--";
+        case 'X': return "-..-";
+        case 'Y': return "-.--";
+        case 'Z': return "--..";
+        case ' ': return " "; // Handle space for word separation
+        default: return ""; // Ignore unsupported characters
+    }
+}
+
+int main() {
+    string message;
+    string fullMorseMessage;
+
+    cout << "Enter a message in English (A-Z characters only): ";
+    getline(cin, message); // Use getline to capture the whole input including spaces
+
+    cout << "\n";
+    // Loop through each character in the input message
+    for (char c : message) {
+        string morseCode = charToMorse(c);
+        // If the character is a space, skip the letter output but add spaces to the full message
+        if (c == ' ') {
+            fullMorseMessage += "   "; // Add three spaces for word separation
+        } else if (!morseCode.empty()) { // Only process if it's a valid letter
+            // Output the letter and its Morse code
+            cout << c << ": " << morseCode << endl;
+            // Append the Morse code and a space (for inter-letter spacing) to the full message
+            fullMorseMessage += morseCode + " ";
+        }
+    }
+
+    // Output the full Morse code message on a single line
+    cout << "\nFull Morse Code Message: " << fullMorseMessage << endl;
+
+    return 0;
+}
